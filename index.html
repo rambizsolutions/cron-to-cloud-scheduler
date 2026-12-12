@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron to Cloud Scheduler</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Cron &rarr; Cloud Scheduler</h1>
+  <p class="sub">Convert a 5- or 6-field cron expression into AWS EventBridge, GCP Cloud Scheduler, and Azure Logic Apps recurrence snippets. Runs fully offline.</p>
+</header>
+
+<main>
+  <section class="card">
+    <label for="expr">Cron expression</label>
+    <input id="expr" type="text" value="0 9 * * MON-FRI" spellcheck="false" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="tz">Target timezone (IANA)</label>
+        <input id="tz" type="text" value="UTC" spellcheck="false" autocomplete="off">
+      </div>
+      <div>
+        <label for="count">Next fire times</label>
+        <input id="count" type="number" min="1" max="20" value="10">
+      </div>
+    </div>
+    <div class="row">
+      <button id="convert" type="button">Convert</button>
+      <button id="sample" type="button" class="ghost">Load sample</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="warnings" class="card hidden">
+    <h2>Warnings</h2>
+    <ul id="warning-list"></ul>
+  </section>
+
+  <section id="output" class="hidden">
+    <article class="card platform" data-platform="eventbridge">
+      <h2>AWS EventBridge</h2>
+      <p class="note">6 fields, no year, UTC only. Day-of-week uses 1=SUN..7=SAT.</p>
+      <pre><code id="out-eventbridge"></code></pre>
+      <button type="button" class="copy" data-target="out-eventbridge">Copy</button>
+    </article>
+
+    <article class="card platform" data-platform="gcp">
+      <h2>GCP Cloud Scheduler</h2>
+      <p class="note">unix-cron (5 fields) plus a timezone field.</p>
+      <pre><code id="out-gcp"></code></pre>
+      <button type="button" class="copy" data-target="out-gcp">Copy</button>
+    </article>
+
+    <article class="card platform" data-platform="azure">
+      <h2>Azure Logic Apps recurrence</h2>
+      <p class="note">JSON recurrence block. Times are in the given timezone.</p>
+      <pre><code id="out-azure"></code></pre>
+      <button type="button" class="copy" data-target="out-azure">Copy</button>
+    </article>
+
+    <article class="card">
+      <h2>Next fire times</h2>
+      <p class="note" id="next-note"></p>
+      <ol id="next-times" class="times"></ol>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>All computation happens in your browser. No network requests.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
